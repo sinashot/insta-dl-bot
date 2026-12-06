@@ -1,0 +1,6 @@
+.venv/
+.env
+cookies.txt
+__pycache__/
+bot.log
+~$*
