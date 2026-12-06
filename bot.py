@@ -175,7 +175,20 @@ async def handle(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
         shutil.rmtree(workdir, ignore_errors=True)
 
 
+def single_instance():
+    """اگر ربات از قبل روی همین کامپیوتر روشن است، دومی بسته شود (کد خروج ۳)."""
+    import socket, sys
+    s = socket.socket()
+    try:
+        s.bind(("127.0.0.1", 47831))
+    except OSError:
+        log.info("already running, exiting")
+        sys.exit(3)
+    return s  # تا آخر برنامه باز بماند
+
+
 def main():
+    _lock = single_instance()
     asyncio.set_event_loop(asyncio.new_event_loop())  # لازم برای پایتون ۳.۱۴ به بعد
     app =Application.builder().token(TOKEN).concurrent_updates(True).build()
     app.add_handler(CommandHandler("start", start))
